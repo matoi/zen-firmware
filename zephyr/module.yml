@@ -1,3 +1,4 @@
+name: zen-firmware
 build:
   cmake: .
   kconfig: Kconfig

@@ -29,3 +29,4 @@ include:
     artifact-name: zen_left_trackpad_peripheral
   - board: bmp_boost
     shield: settings_reset
+    artifact-name: settings_reset

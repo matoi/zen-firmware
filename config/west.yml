@@ -10,6 +10,12 @@ manifest:
       url-base: https://github.com/kumamuk-git
     - name: badjeff
       url-base: https://github.com/badjeff
+    - name: matoi
+      url-base: https://github.com/matoi
+    - name: urob
+      url-base: https://github.com/urob
+    - name: dhruvinsh
+      url-base: https://github.com/dhruvinsh
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -34,5 +40,27 @@ manifest:
     - name: zmk-scroll-snap
       remote: kot149
       revision: v1
+    # Keep upstream ZMK v0.3 above: local/v0.3-patched is a local build choice.
+    - name: zmk-helpers
+      remote: urob
+      revision: v0.3
+    - name: zmk-auto-layer
+      remote: matoi
+      revision: feat/strict-modifiers
+    - name: zmk-adaptive-key
+      remote: urob
+      revision: main
+    - name: zmk-tri-state
+      remote: dhruvinsh
+      revision: main
+    - name: zmk-chord-input-system
+      remote: matoi
+      revision: main
+    - name: zmk-config-common
+      remote: matoi
+      revision: main
+    - name: zmk-behavior-mouse-key-toggle-on-off
+      remote: matoi
+      revision: main
   self:
     path: config

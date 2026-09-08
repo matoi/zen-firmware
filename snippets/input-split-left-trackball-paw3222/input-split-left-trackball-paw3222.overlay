@@ -3,7 +3,7 @@
         #address-cells = <1>;
         #size-cells = <0>;
 
-        left_trackball_paw3222_split: left_trackball_paw3222_split@11 {
+        left_trackball_paw3222_split: left_trackball_paw3222_split@b {
             compatible = "zmk,input-split";
             reg = <11>;
             device = <&pointing_device>;
