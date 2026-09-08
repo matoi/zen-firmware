@@ -1,6 +1,12 @@
 #include <zen/layers.h>
 
 #include <dt-bindings/zmk/input_transform.h>
+#include <adaptive-scroll-snap.dtsi>
+
+// Match LisM: prefer vertical scrolling unless the gesture is near-horizontal.
+&zip_adaptive_scroll_snap {
+    horizontal-angle-degrees = <22>;
+};
 
 / {
     pmw3610_scroll_scaler: pmw3610_scroll_scaler {
@@ -43,6 +49,7 @@
         input-processors =
             <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT)>,
             <&zip_xy_to_scroll_mapper>,
+            <&zip_adaptive_scroll_snap>,
             <&pmw3610_scroll_scaler 1 20>;
         process-next;
     };

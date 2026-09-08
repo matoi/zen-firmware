@@ -62,5 +62,8 @@ manifest:
     - name: zmk-behavior-mouse-key-toggle-on-off
       remote: matoi
       revision: main
+    - name: zmk-adaptive-scroll-snap
+      remote: matoi
+      revision: main
   self:
     path: config

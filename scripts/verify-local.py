@@ -57,6 +57,13 @@ for entry in entries:
                         'Automatic mouse layer must not be attached', node.path)
         if node.name == 'scroller':
             assert node.props['layers'].val == [7], node.path
+    if name == 'zen_right_trackball_pmw3610_central':
+        processors = edt.get_node('/pointing_listener/scroller').props['input-processors'].val
+        assert [binding.controller.labels[0] for binding in processors] == [
+            'zip_xy_transform', 'zip_xy_to_scroll_mapper',
+            'zip_adaptive_scroll_snap', 'pmw3610_scroll_scaler']
+        assert processors[2].controller.props['horizontal-angle-degrees'].val == 22
+        assert list(processors[3].data.values()) == [1, 20]
     assert edt.get_node('/combos/zen_bt_clear').props['layers'].val == [2]
     # Verify physical rather than merely in-range combo and home-row positions.
     for combo, expected in {'tab': [2,3], 'esc': [26,27], 'r_ret': [33,34], 'bspc': [8,9], 'l_syst': [25,38], 'r_syst': [37,49]}.items():

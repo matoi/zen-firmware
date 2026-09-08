@@ -111,6 +111,7 @@ ZEN 自体を `ZMK_EXTRA_MODULES` に含め、board_root・dts_root・snippet_ro
 | zmk-chord-input-system | matoi | main |
 | zmk-config-common | matoi | main（ローカルは ahead 2＋既存未コミット変更） |
 | zmk-scroll-snap | kot149 | v1 |
+| zmk-adaptive-scroll-snap | matoi | main |
 | zmk-behavior-mouse-key-toggle-on-off | matoi | main |
 
 現在の ZMK v0.3 の `app/src/pointing/input_processor_temp_layer.c` には、複数ノードの条件マクロが演算子なしで展開される不具合がある。
@@ -145,3 +146,13 @@ settings_reset は標準 reset shield のため ZEN の50キー検証対象外�
 ビルドには既存設定由来の警告が残る：peripheral の USB 無効化、reset の電池ノード不在、非推奨 `NRF_STORE_REBOOT_TYPE_GPREGRET`、非pointing peripheral の未使用変数、標準 settings_reset の空キー配列に関する警告。
 ZEN の bindings 不一致や未定義ノード／マクロ、モジュール名衝突はない。
 BLE接続・左右からの入力転送・各センサーの向き／速度・スクロール・同時入力・Studio・電池残量・bootloader復帰は実機で確認する必要がある。書き込みは行っていない。
+
+
+## PMW3610 の adaptive scroll snap
+
+現在の右 PMW3610 の Scroll レイヤーでは、LisM と同じ `horizontal-angle-degrees = <22>` を使用する。
+処理順は X/Y 入れ替え＋Y反転 → XYからwheelへ変換 → adaptive snap → 従来の1/20 scaler。
+通常のポインター移動（X/Y入れ替え、800 CPI）とオートマウス無効は維持する。
+その他の値はモジュール既定値：evidence-cap=12、history-decay=3/4、acquire-frames=3、switch-frames=2、switch-threshold=2/1、idle-reset=200ms。
+ローカルでは既存の `/Users/matoi/ghq/github.com/matoi/zmk-adaptive-scroll-snap` を `modules_zen` に追加して使用する。
+LisM のセンサー回転角と directional scaler は、この変更には含めない。
