@@ -48,7 +48,7 @@
         &kp LEFT &kp RIGHT &kp UP &kp DOWN SWAP_PREV_L DFLT_LT, \
         DFLT_RT SWAP_PREV_R &kp BSLH &kp ENTER, \
         &kp ESC, &mkp MB3, &kp TAB, &mkp MB1, \
-        &kp LSHFT, &cdis_on LY_CDIS, &cdis_off LY_CDIS, &mkp MB2)
+        &kp LSHFT, &kp LANG1, &kp LANG2, &mkp MB2)
 
 #define ZMK_CDIS_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
     ZEN_LAYER(ChordInput, LT, RT, LM, RM, LB, RB, LH, RH, \
