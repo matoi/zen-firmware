@@ -33,51 +33,78 @@
 #define TEMP_LH_ADD &trans TEMP_LH1 TEMP_LH2 TEMP_LH3 TEMP_LH4
 
 // Eight added keys: outer columns on all three rows and two inner bottom keys.
-#define ZEN_LAYER(NAME, LT, RT, LM, RM, LB, RB, LH, RH, TL, TR, ML, MR, BL, BI, BJ, BR) \
+#define ZEN_LAYER(NAME, TL, LT, RT, TR, ML, LM, RM, MR, BL, LB, BI, BJ, RB, BR, LH, RH) \
     ZMK_LAYER(NAME, \
-        TL LT RT TR \
-        ML LM RM MR \
-        BL LB BI BJ RB BR \
-        LH RH)
+        TL LT         RT TR \
+        ML LM         RM MR \
+        BL LB BI   BJ RB BR \
+           LH         RH)
 
 // ZEN-only Default overrides. Reuse the plain right Shift hold-tap for
 // position 22, without changing common's default mod-morph on other keyboards.
 #define ZMK_DEFAULT_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Default, LT, RT, LM, \
-        &kp H RM1(J) RM2(K) RM3(L) RM4(SEMI), LB, RB, \
+ZEN_LAYER(Default, \
+        &kp ESC,   LT,                          RT, &mkp MB3, \
+        &kp TAB,   LM,                          RM, &mkp MB1, \
+        &kp LSHFT, LB, &kp LANG1,    &kp LANG2, RB, &mkp MB2, \
         &kp LEFT &kp RIGHT &kp UP &kp DOWN SWAP_PREV_L DFLT_LT, \
-        DFLT_RT SWAP_PREV_R &kp BSLH &kp ENTER, \
-        &kp ESC, &mkp MB3, &kp TAB, &mkp MB1, \
-        &kp LSHFT, &kp LANG1, &kp LANG2, &mkp MB2)
+        DFLT_RT SWAP_PREV_R &kp BSLH &kp ENTER)
 
 #define ZMK_CDIS_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(ChordInput, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(ChordInput, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
+
 #define ZMK_NUMSYM_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Numsym, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &kp ESC, &kp DEL, &trans, &trans, &trans, &kp LBKT, &kp RBKT, &kp SLASH)
+    ZEN_LAYER(Numsym, \
+        &trans, LT,                     RT, &trans, \
+        &trans, LM,                     RM, &trans, \
+        &trans, LB, &trans,     &trans, RB, &trans, \
+                LH,                     RH)
 #define ZMK_FUNCTION_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Function, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &out OUT_USB, &out OUT_BLE, &bt BT_NXT)
+    ZEN_LAYER(Function, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_SYSTEM_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(System, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &cdis_on LY_CDIS, &cdis_off LY_CDIS, &out OUT_USB, &out OUT_BLE, \
-        &none, &bt BT_NXT, &bt BT_CLR_ALL, &none)
+    ZEN_LAYER(System, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_WINDOW_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Window, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(Window, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_MEDIA_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Media, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(Media, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_SCROLL_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Scroll, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(Scroll, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_MOUSE_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Mouse, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(Mouse, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 #define ZMK_TEMP_LAYER(LT, RT, LM, RM, LB, RB, LH, RH) \
-    ZEN_LAYER(Temp, LT, RT, LM, RM, LB, RB, LH, RH, \
-        &trans, &trans, &trans, &trans, &trans, &trans, &trans, &trans)
+    ZEN_LAYER(Temp, \
+        &trans, LT,                    RT, &trans, \
+        &trans, LM,                    RM, &trans, \
+        &trans, LB, &trans,    &trans, RB, &trans, \
+                LH,                    RH)
 
 #include <zmk-config-common/common.keymap>
 
