@@ -15,7 +15,7 @@ w = args.workspace.resolve()
 sys.path.insert(0, str(w / 'zephyr/scripts/dts/python-devicetree/src'))
 zen = Path(__file__).resolve().parents[1]
 entries = yaml.safe_load((zen / 'build.yaml').read_text())['include']
-expected_layers = ['Default', 'ChordInput', 'Numsym', 'Function', 'Window', 'Media', 'System', 'Scroll', 'Mouse', 'Temp']
+expected_layers = ['Default', 'ChordInput', 'Numsym', 'Media', 'System', 'Scroll']
 positions = {'key-positions', 'hold-trigger-key-positions', 'hold-required-key-positions', 'excluded-positions'}
 for entry in entries:
     name = entry.get('artifact-name', entry['shield'])
@@ -56,7 +56,7 @@ for entry in entries:
                     assert 'zmk,input-processor-temp-layer' not in binding.controller.compats, (
                         'Automatic mouse layer must not be attached', node.path)
         if node.name == 'scroller':
-            assert node.props['layers'].val == [7], node.path
+            assert node.props['layers'].val == [5], node.path
     if name == 'zen_right_trackball_pmw3610_central':
         processors = edt.get_node('/pointing_listener/scroller').props['input-processors'].val
         assert [binding.controller.labels[0] for binding in processors] == [
@@ -69,4 +69,4 @@ for entry in entries:
     for combo, expected in {'tab': [2,3], 'esc': [26,27], 'r_ret': [33,34], 'bspc': [8,9], 'l_syst': [25,38], 'r_syst': [37,49]}.items():
         node = next(n for n in edt.get_node('/combos').children.values() if n.name == 'combo_' + combo or combo in n.labels)
         assert node.props['key-positions'].val == expected, (combo, node.props['key-positions'].val)
-    print(f'{name}: 10 layers x 50 keys; {count} position references in 0..49; layers/combos/modules OK; UF2 {uf2.stat().st_size} bytes')
+    print(f'{name}: {len(expected_layers)} layers x 50 keys; {count} position references in 0..49; layers/combos/modules OK; UF2 {uf2.stat().st_size} bytes')
